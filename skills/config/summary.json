@@ -1,0 +1,7 @@
+{
+  "name": "summary_config",
+  "version": "0.1.0",
+  "description": "Formats a summary line from config.",
+  "response_template": "Summary: {text}"
+}
+

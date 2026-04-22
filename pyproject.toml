@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lc-agent"
+version = "0.1.0"
+description = "Local-first Python agent runtime with multi-agent orchestration"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "alembic>=1.14.0",
+  "anyio>=4.6.0",
+  "fastapi>=0.115.0",
+  "httpx>=0.28.0",
+  "langgraph>=0.2.50",
+  "lancedb>=0.18.0",
+  "orjson>=3.10.0",
+  "pydantic-settings>=2.6.0",
+  "sqlalchemy>=2.0.36",
+  "tenacity>=9.0.0",
+  "typer>=0.15.0",
+  "uvicorn[standard]>=0.32.0",
+]
+
+[dependency-groups]
+dev = [
+  "pytest>=8.3.0",
+  "pytest-asyncio>=0.24.0",
+]
+
+[project.scripts]
+agent-server = "app.cli.main:serve"
+agent-worker = "app.cli.main:worker"
+agent-run = "app.cli.main:run"
+
+[tool.setuptools]
+package-dir = {"" = "backend"}
+
+[tool.setuptools.packages.find]
+where = ["backend"]
+
+[tool.pytest.ini_options]
+testpaths = ["backend/tests"]
+asyncio_mode = "auto"
+
+[tool.uv]
+package = true
